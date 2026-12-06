@@ -22,6 +22,8 @@
       when:
         - openssh_installed_version is defined
         - openssh_pkg_mgr_version is defined
+        - openssh_installed_version | length > 0
+        - openssh_pkg_mgr_version | length > 0
         - openssh_installed_version != openssh_pkg_mgr_version
 
     - name: Install OpenSSH package
